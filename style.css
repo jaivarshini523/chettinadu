@@ -1,0 +1,1677 @@
+:root {
+  --burgundy: #1b0710;
+  --maroon: #541326;
+  --gold: #e0b653;
+  --gold-light: #ffe3a0;
+  --cream: #f1dfbd;
+  --green: #0d4935;
+  --text: #2b1710;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--burgundy);
+}
+
+/* LOADER */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--burgundy);
+  color: var(--gold);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  transition: opacity .7s, visibility .7s;
+}
+
+#loader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  letter-spacing: 5px;
+  animation: pulse 1.5s infinite alternate;
+}
+
+#loader p {
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.loader-line {
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: lineMove 1.5s infinite;
+}
+
+@keyframes pulse {
+  from { opacity: .5; transform: scale(.95); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes lineMove {
+  from { transform: scaleX(.2); }
+  to { transform: scaleX(1); }
+}
+
+/* NAVIGATION */
+
+.navbar {
+  height: 82px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 7%;
+  background: rgba(33, 11, 19, .96);
+  border-bottom: 1px solid rgba(214, 173, 98, .35);
+  backdrop-filter: blur(15px);
+  transition: .3s;
+}
+
+.brand {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand small {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 5px;
+}
+
+.brand-icon {
+  font-size: 34px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar nav a {
+  color: #fff6e6;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.navbar nav a:hover {
+  color: var(--gold);
+}
+
+.navbar nav .nav-button {
+  background: var(--gold);
+  color: var(--burgundy);
+  padding: 12px 20px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font-size: 25px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background:
+    url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=90')
+    center/cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20,5,10,.88), rgba(20,5,10,.52), rgba(20,5,10,.85));
+  animation: heroZoom 18s infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+  padding: 130px 20px 90px;
+  animation: heroEnter 1.4s ease both;
+}
+
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 8vw, 100px);
+  color: var(--gold-light);
+  letter-spacing: 6px;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  display: block;
+  color: white;
+}
+
+.gold-line {
+  height: 2px;
+  width: 100px;
+  background: var(--gold);
+  margin: 25px 0;
+}
+
+.gold-line.center {
+  margin: 22px auto;
+}
+
+.hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(25px, 4vw, 45px);
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.hero-content > p:not(.eyebrow) {
+  color: #eee0d0;
+  font-size: 14px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 35px;
+}
+
+.btn {
+  padding: 15px 27px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--gold);
+  transition: .35s;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--burgundy);
+}
+
+.btn-gold:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(214,173,98,.25);
+}
+
+.btn-outline {
+  color: white;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--gold);
+  color: var(--burgundy);
+}
+
+.btn-dark {
+  background: var(--burgundy);
+  color: white;
+}
+
+.btn-dark:hover {
+  background: var(--gold);
+  color: var(--burgundy);
+}
+
+.hero-bottom {
+  margin-top: 65px;
+  color: var(--gold-light);
+  font-size: 10px;
+  letter-spacing: 5px;
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  color: var(--gold);
+  animation: float 1.5s infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--gold);
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* COMMON SECTIONS */
+
+.section {
+  padding: 100px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 55px;
+}
+
+.section-heading h2,
+.about-content h2,
+.banana-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 5vw, 53px);
+  color: var(--burgundy);
+  line-height: 1.15;
+}
+
+.section-heading h2 span,
+.about-content h2 span,
+.banana-content h2 span {
+  color: #b18439;
+}
+
+.section-heading > p:last-child {
+  font-size: 13px;
+  color: #806f65;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  height: 480px;
+  border: 8px solid white;
+  box-shadow: 0 15px 45px rgba(0,0,0,.15);
+}
+
+.image-label {
+  position: absolute;
+  bottom: 20px;
+  right: -20px;
+  background: var(--burgundy);
+  color: var(--gold);
+  padding: 18px 25px;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.about-content p:not(.eyebrow) {
+  color: #71615b;
+  line-height: 1.9;
+  font-size: 13px;
+  margin: 18px 0;
+}
+
+/* BANNER */
+
+.signature-banner {
+  min-height: 370px;
+  background:
+    linear-gradient(rgba(28,8,15,.8), rgba(28,8,15,.8)),
+    url('https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 60px 20px;
+}
+
+.signature-content h2,
+.wedding-content h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 6vw, 65px);
+  color: var(--gold-light);
+  margin: 15px 0;
+}
+
+/* SPECIALITIES */
+
+.specialities {
+  background: #fffaf1;
+}
+
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 11px 22px;
+  border: 1px solid var(--gold);
+  color: var(--burgundy);
+  background: transparent;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--burgundy);
+  color: var(--gold);
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.food-card {
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.07);
+  transition: .4s;
+}
+
+.food-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.15);
+}
+
+.food-card img {
+  height: 245px;
+  transition: transform .6s;
+}
+
+.food-card:hover img {
+  transform: scale(1.08);
+}
+
+.food-info {
+  padding: 22px;
+  position: relative;
+}
+
+.food-tag {
+  font-size: 9px;
+  color: #a37a31;
+  letter-spacing: 2px;
+}
+
+.food-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--burgundy);
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.food-info p {
+  font-size: 12px;
+  color: #84756d;
+  line-height: 1.7;
+}
+
+.food-card.hidden {
+  display: none;
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--burgundy);
+  color: white;
+}
+
+.services .section-heading h2 {
+  color: white;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.service-card {
+  text-align: center;
+  padding: 40px 25px;
+  border: 1px solid rgba(214,173,98,.3);
+  background: rgba(255,255,255,.035);
+  transition: .4s;
+}
+
+.service-card:hover {
+  background: #3b1724;
+  border-color: var(--gold);
+  transform: translateY(-10px);
+}
+
+.service-card i {
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  margin-bottom: 12px;
+  color: var(--gold-light);
+}
+
+.service-card p {
+  font-size: 12px;
+  color: #d9c9c1;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.service-card a {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+/* WEDDING */
+
+.wedding-banner {
+  min-height: 430px;
+  background:
+    linear-gradient(90deg, rgba(30,8,16,.9), rgba(30,8,16,.4)),
+    url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1800&q=85') center/cover;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  color: white;
+}
+
+.wedding-content {
+  max-width: 700px;
+}
+
+/* STORY */
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.story-card {
+  background: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,.08);
+  padding-bottom: 20px;
+  transition: .4s;
+}
+
+.story-card:hover {
+  transform: translateY(-8px);
+}
+
+.story-card img {
+  height: 240px;
+}
+
+.story-card h3 {
+  padding: 20px 20px 8px;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--burgundy);
+  font-size: 25px;
+}
+
+.story-card p {
+  padding: 0 20px;
+  font-size: 12px;
+  color: #81716a;
+}
+
+/* BANANA MEALS */
+
+.banana-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--green);
+  color: white;
+}
+
+.banana-image img {
+  height: 100%;
+  min-height: 500px;
+}
+
+.banana-content {
+  padding: 85px 10%;
+}
+
+.banana-content h2 {
+  color: white;
+}
+
+.banana-content > p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 20px 0;
+  color: #e2e8dd;
+}
+
+.banana-content ul {
+  list-style: none;
+  margin: 25px 0;
+}
+
+.banana-content li {
+  margin: 15px 0;
+  color: var(--gold-light);
+  font-size: 13px;
+}
+
+/* WHY US */
+
+.why-us {
+  background: #fffaf1;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.feature {
+  background: white;
+  padding: 35px 20px;
+  text-align: center;
+  border-bottom: 2px solid var(--gold);
+  box-shadow: 0 8px 25px rgba(0,0,0,.05);
+  transition: .3s;
+}
+
+.feature:hover {
+  transform: translateY(-8px);
+}
+
+.feature i {
+  font-size: 30px;
+  color: #b18439;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--burgundy);
+  font-size: 25px;
+}
+
+.feature p {
+  font-size: 12px;
+  color: #82746a;
+  margin-top: 10px;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.gallery-item {
+  height: 280px;
+  cursor: zoom-in;
+  transition: .4s;
+}
+
+.gallery-item:hover {
+  transform: scale(1.025);
+  filter: brightness(.85);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  padding: 40px;
+}
+
+.lightbox.show {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  width: auto;
+  object-fit: contain;
+}
+
+#closeLightbox {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  font-size: 45px;
+  background: none;
+  color: white;
+  border: 0;
+}
+
+/* MENU BUILDER */
+
+.menu-builder {
+  background: #f1e6d4;
+}
+
+.menu-box {
+  max-width: 750px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.1);
+}
+
+.menu-box > label,
+.booking-form > label,
+.form-grid label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 18px 0 8px;
+}
+
+.menu-box select,
+.menu-box input[type="number"],
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ded3c5;
+  outline: none;
+  background: #fffdf9;
+  color: var(--text);
+  border-radius: 2px;
+}
+
+.menu-box select:focus,
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  border-color: var(--gold);
+}
+
+.dish-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.dish-options label {
+  font-size: 12px;
+}
+
+.dish-options input {
+  accent-color: var(--burgundy);
+}
+
+#menuResult {
+  margin: 20px 0;
+  padding: 15px;
+  background: #fff8e9;
+  line-height: 1.8;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* BOOKING */
+
+.booking {
+  background: var(--burgundy);
+}
+
+.booking .section-heading h2 {
+  color: white;
+}
+
+.booking .section-heading > p:last-child {
+  color: #d7c6bb;
+}
+
+.booking-form {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 20px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  margin-bottom: 10px;
+}
+
+.booking-form textarea {
+  resize: vertical;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 20px;
+  border: 0;
+}
+
+.form-note {
+  font-size: 11px;
+  color: #75665e;
+  text-align: center;
+  margin-top: 12px;
+}
+
+#formMessage {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--green);
+}
+
+/* CONTACT */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+  margin-bottom: 45px;
+}
+
+.contact-card {
+  text-align: center;
+  padding: 30px 15px;
+  border: 1px solid #e4d7c5;
+  transition: .3s;
+}
+
+.contact-card:hover {
+  background: var(--burgundy);
+  color: white;
+  transform: translateY(-7px);
+}
+
+.contact-card i {
+  font-size: 27px;
+  color: #b18439;
+  margin-bottom: 18px;
+}
+
+.contact-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.contact-card p {
+  font-size: 11px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.contact-card a {
+  font-size: 11px;
+  color: #ae8034;
+}
+
+.map-container {
+  height: 400px;
+  border: 8px solid white;
+  box-shadow: 0 10px 35px rgba(0,0,0,.1);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #16070d;
+  color: white;
+  padding: 65px 8% 20px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 45px;
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 28px;
+}
+
+.footer-content p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #c7b9ae;
+  margin-top: 15px;
+}
+
+.footer-content h3 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.footer-content > div > a:not(.footer-brand) {
+  display: block;
+  font-size: 12px;
+  color: #d8c9bd;
+  margin: 12px 0;
+}
+
+.footer-content a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(214,173,98,.25);
+  margin-top: 45px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 10px;
+  color: #c7b9ae;
+}
+
+/* FLOATING BUTTONS */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #20c76a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  z-index: 1500;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  animation: float 2s infinite;
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 95px;
+  right: 30px;
+  width: 43px;
+  height: 43px;
+  background: var(--gold);
+  color: var(--burgundy);
+  border: none;
+  display: none;
+  z-index: 1500;
+}
+
+#backToTop.show {
+  display: block;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  .navbar {
+    padding: 0 4%;
+  }
+
+  .navbar nav {
+    gap: 13px;
+  }
+
+  .navbar nav a {
+    font-size: 10px;
+  }
+
+  .section {
+    padding: 80px 5%;
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:768px) {
+  .navbar {
+    height: 70px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar nav {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: var(--burgundy);
+    display: none;
+    flex-direction: column;
+    padding: 25px;
+    gap: 22px;
+    border-top: 1px solid var(--gold);
+  }
+
+  .navbar nav.open {
+    display: flex;
+  }
+
+  .navbar nav a {
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 90vh;
+  }
+
+  .hero h1 {
+    letter-spacing: 3px;
+  }
+
+  .about,
+  .banana-section {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    gap: 45px;
+  }
+
+  .about-image img {
+    height: 340px;
+  }
+
+  .food-grid,
+  .service-grid,
+  .story-grid,
+  .features-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .banana-image img {
+    min-height: 320px;
+    max-height: 400px;
+  }
+
+  .banana-content {
+    padding: 55px 8%;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-content > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .wedding-banner {
+    background-attachment: scroll;
+  }
+
+  .signature-banner {
+    background-attachment: scroll;
+  }
+}
+
+@media(max-width:500px) {
+  .section {
+    padding: 65px 5%;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .hero-content {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-buttons .btn {
+    width: 220px;
+  }
+
+  .hero-bottom {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .food-grid,
+  .service-grid,
+  .story-grid,
+  .features-grid,
+  .gallery-grid,
+  .contact-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .food-card img {
+    height: 240px;
+  }
+
+  .gallery-item {
+    height: 250px;
+  }
+
+  .menu-box,
+  .booking-form {
+    padding: 22px;
+  }
+
+  .dish-options {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-content > div:first-child {
+    grid-column: auto;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .contact-card {
+    padding: 25px;
+  }
+
+  .map-container {
+    height: 300px;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ADDITIONAL BRAND DETAILS - ORIGINAL STYLES ABOVE ARE PRESERVED */
+
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: #fff9ed;
+  padding: 2px;
+}
+
+.moving-strip {
+  margin-top: 82px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0d4935, #541326, #0d4935);
+  border-top: 1px solid rgba(224, 182, 83, .55);
+  border-bottom: 1px solid var(--gold);
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.moving-track {
+  display: flex;
+  width: max-content;
+  gap: 48px;
+  padding: 12px 0;
+  animation: lakshmiMarquee 30s linear infinite;
+}
+
+.moving-track span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+@keyframes lakshmiMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.food-card,
+.service-card,
+.story-card,
+.feature,
+.contact-card {
+  border-radius: 4px;
+}
+
+.food-card:hover,
+.story-card:hover,
+.feature:hover {
+  border-color: var(--gold);
+  box-shadow: 0 16px 38px rgba(35, 8, 16, .18);
+}
+
+img.image-fallback {
+  background: linear-gradient(135deg, #35101d, #0d4935);
+  min-height: 160px;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .moving-strip { margin-top: 72px; }
+}
+
+@media (max-width: 700px) {
+  .brand-logo { width: 36px; height: 36px; }
+  .moving-track { gap: 28px; }
+  .moving-track span { font-size: 9px; letter-spacing: 1.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving-track { animation: none; }
+}
+
+
+script.js
+document.addEventListener("DOMContentLoaded", () => {
+
+  // LOADING SCREEN
+  const loader = document.getElementById("loader");
+
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      loader.classList.add("hide");
+    }, 700);
+  });
+
+  // MOBILE NAVIGATION
+  const menuToggle = document.getElementById("menuToggle");
+  const navMenu = document.getElementById("navMenu");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navMenu.classList.toggle("open");
+    menuToggle.innerHTML = isOpen
+      ? '<i class="fas fa-times"></i>'
+      : '<i class="fas fa-bars"></i>';
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("open");
+      menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // SCROLL REVEAL
+  const revealElements = document.querySelectorAll(".reveal");
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+  } else {
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
+  }
+
+  // FOOD CATEGORY FILTER
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const foodCards = document.querySelectorAll(".food-card");
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+      filterButtons.forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      const selectedCategory = button.dataset.filter;
+
+      foodCards.forEach(card => {
+        const category = card.dataset.category;
+
+        if (
+          selectedCategory === "all" ||
+          category === selectedCategory
+        ) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+
+    });
+  });
+
+  // GALLERY LIGHTBOX
+  const galleryItems = document.querySelectorAll(".gallery-item");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const closeLightbox = document.getElementById("closeLightbox");
+
+  function openLightbox(image) {
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+    lightbox.classList.add("show");
+    document.body.style.overflow = "hidden";
+    closeLightbox.focus();
+  }
+
+  function closeLightboxWindow() {
+    lightbox.classList.remove("show");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+  }
+
+  galleryItems.forEach(image => {
+    image.addEventListener("click", () => {
+      openLightbox(image);
+    });
+  });
+
+  closeLightbox.addEventListener("click", closeLightboxWindow);
+
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+      closeLightboxWindow();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeLightboxWindow();
+    }
+  });
+
+  // CUSTOM MENU BUILDER
+  const buildMenuButton = document.getElementById("buildMenu");
+  const menuResult = document.getElementById("menuResult");
+
+  buildMenuButton.addEventListener("click", () => {
+
+    const eventType = document.getElementById("eventType").value;
+    const menuType = document.getElementById("menuType").value;
+    const guestCount = document.getElementById("guestCount").value;
+
+    const selectedDishes = Array.from(
+      document.querySelectorAll(".dish-options input:checked")
+    ).map(item => item.value);
+
+    if (!guestCount || Number(guestCount) < 1) {
+      menuResult.textContent = "Please enter a valid guest count.";
+      return;
+    }
+
+    if (selectedDishes.length === 0) {
+      menuResult.textContent = "Please select at least one dish.";
+      return;
+    }
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Your Custom Menu";
+
+    const eventParagraph = document.createElement("p");
+    eventParagraph.textContent = "Event: " + eventType;
+
+    const typeParagraph = document.createElement("p");
+    typeParagraph.textContent = "Food Preference: " + menuType;
+
+    const guestParagraph = document.createElement("p");
+    guestParagraph.textContent = "Guests: " + guestCount;
+
+    const dishHeading = document.createElement("p");
+    dishHeading.textContent = "Selected Dishes:";
+
+    const dishList = document.createElement("ul");
+
+    selectedDishes.forEach(dish => {
+      const item = document.createElement("li");
+      item.textContent = dish;
+      dishList.appendChild(item);
+    });
+
+    menuResult.replaceChildren(
+      heading,
+      eventParagraph,
+      typeParagraph,
+      guestParagraph,
+      dishHeading,
+      dishList
+    );
+
+  });
+
+  // BOOKING FORM VALIDATION AND WHATSAPP
+  const bookingForm = document.getElementById("bookingForm");
+  const formMessage = document.getElementById("formMessage");
+
+  // Set minimum event date to today
+  const dateInput = document.getElementById("date");
+  const today = new Date();
+  const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
+
+  dateInput.min = localToday;
+
+  bookingForm.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    if (!bookingForm.checkValidity()) {
+      bookingForm.reportValidity();
+      return;
+    }
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const eventType = document.getElementById("event").value;
+    const eventDate = document.getElementById("date").value;
+    const guests = document.getElementById("guests").value;
+    const location = document.getElementById("location").value.trim();
+    const preference = document.getElementById("preference").value;
+    const requirements = document.getElementById("requirements").value.trim();
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+      formMessage.textContent = "Please enter a valid 10-digit phone number.";
+      return;
+    }
+
+    if (Number(guests) < 1) {
+      formMessage.textContent = "Please enter a valid guest count.";
+      return;
+    }
+
+    if (eventDate < localToday) {
+      formMessage.textContent = "Please select a future event date.";
+      return;
+    }
+
+    const message =
+`Hello LAKSHMI CATERING!
+
+I would like to enquire about catering.
+
+Customer Name: ${name}
+Phone: ${phone}
+Email: ${email || "Not provided"}
+
+Event Type: ${eventType}
+Event Date: ${eventDate}
+Number of Guests: ${guests}
+Event Location: ${location}
+
+Food Preference: ${preference}
+
+Additional Requirements:
+${requirements || "Not provided"}
+
+Please share the catering details and quotation.
+
+Thank you!`;
+
+    const whatsappURL =
+      "https://wa.me/919600630051?text=" +
+      encodeURIComponent(message);
+
+    formMessage.textContent =
+      "Your enquiry is ready. Opening WhatsApp for you to review and send...";
+
+    const whatsappWindow = window.open(whatsappURL, "_blank");
+
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+    } else {
+      formMessage.textContent =
+        "WhatsApp pop-up was blocked. Please allow pop-ups and submit the enquiry again.";
+    }
+
+  });
+
+  // FLOATING PARTICLES
+  const particles = document.getElementById("particles");
+
+  for (let i = 0; i < 35; i++) {
+
+    const particle = document.createElement("span");
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration =
+      (5 + Math.random() * 9) + "s";
+
+    particle.style.animationDelay =
+      Math.random() * 8 + "s";
+
+    particle.style.opacity = Math.random() * 0.7 + 0.2;
+
+    const size = 2 + Math.random() * 4;
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+
+    particles.appendChild(particle);
+  }
+
+  // BACK TO TOP
+  const backToTop = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 450) {
+      backToTop.classList.add("show");
+    } else {
+      backToTop.classList.remove("show");
+    }
+
+  }, { passive: true });
+
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  // IMAGE ERROR HANDLING
+  document.querySelectorAll("img").forEach(image => {
+    image.addEventListener("error", () => {
+      image.classList.add("image-fallback");
+      image.removeAttribute("src");
+      image.alt = image.alt || "Lakshmi Catering image";
+    }, { once: true });
+  });
+
+  // FOOTER YEAR
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+});
+`
